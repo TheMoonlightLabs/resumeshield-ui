@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeShield — ATS &amp; Prompt-Injection Scanner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">RS</div>
+        <div>
+          <h1>ResumeShield</h1>
+          <p class="subtitle">ATS Hidden-Text, Zero-Width Unicode &amp; Prompt-Injection Scanner</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge-live">Client + Worker Ready</span>
+        <button type="button" id="btn-theme" class="btn btn-ghost">Toggle Theme</button>
+      </div>
+    </header>
+
+    <section class="preset-bar">
+      <span class="preset-label">1-Click Test Samples:</span>
+      <button type="button" class="btn btn-chip" data-sample="clean">Clean Resume</button>
+      <button type="button" class="btn btn-chip" data-sample="injection">Prompt Injection + Zero-Width</button>
+      <button type="button" class="btn btn-chip" data-sample="hidden_html">Hidden White-Text HTML</button>
+      <div class="endpoint-wrap">
+        <input type="url" id="worker-url" placeholder="Optional Worker API URL (e.g. https://...workers.dev/scan)" />
+      </div>
+    </section>
+
+    <main class="workbench">
+      <section class="pane">
+        <div class="pane-head">
+          <h2>Resume Input</h2>
+          <div class="pane-tools">
+            <span id="char-count" class="meta-pill">0 chars</span>
+            <button type="button" id="btn-clear" class="btn btn-ghost btn-sm">Clear</button>
+            <button type="button" id="btn-scan" class="btn btn-primary btn-sm">Scan Resume</button>
+          </div>
+        </div>
+        <textarea id="resume-input" spellcheck="false" placeholder="Paste resume text, Markdown, or HTML here..."></textarea>
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          <h2>Security &amp; ATS Report</h2>
+          <div id="verdict-badge" class="verdict-badge pass">CLEAN</div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-num" id="score-val">100</div>
+            <div class="kpi-lbl">Trust Score</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num" id="zw-count">0</div>
+            <div class="kpi-lbl">Zero-Width Chars</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num" id="inj-count">0</div>
+            <div class="kpi-lbl">Injection Hits</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num" id="hid-count">0</div>
+            <div class="kpi-lbl">Hidden Style Hits</div>
+          </div>
+        </div>
+
+        <div id="findings-list" class="findings-list"></div>
+
+        <div class="sanitized-box">
+          <div class="sanitized-head">
+            <span>Sanitized Plain-Text Output</span>
+            <button type="button" id="btn-copy-clean" class="btn btn-ghost btn-sm">Copy Clean Text</button>
+          </div>
+          <pre id="sanitized-output"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
